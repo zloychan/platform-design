@@ -1,0 +1,43 @@
+# The teams and how they work together, in Team Topologies terms.
+# Owner: the platform team, agreed with every team listed. Read by the design check (rules T1 to T5).
+teams:
+  - id: platform
+    type: platform
+    contact: "#platform-help"
+    mission: Self-service for delivery, runtime and agent access, so product teams do not wait for us.
+  - id: checkout
+    type: stream-aligned
+    contact: "#team-checkout"
+    mission: The checkout flow, from basket to payment confirmation.
+  - id: payments
+    type: stream-aligned
+    contact: "#team-payments"
+    mission: Payment providers, refunds and reconciliation.
+  - id: security-enablement
+    type: enabling
+    contact: "#security-office-hours"
+    mission: Helps teams learn secure delivery and agent safety, then steps back.
+  - id: search-ranking
+    type: complicated-subsystem
+    contact: "#search-ranking"
+    mission: The ranking models behind product search, which need specialist skills.
+
+interactions:
+  - from: platform
+    to: checkout
+    mode: collaboration
+    until: 2027-02-28
+    then: x-as-a-service
+    why: Build the first golden path together with its first user. Ends when checkout ships on it without help.
+  - from: platform
+    to: payments
+    mode: x-as-a-service
+    why: Payments uses the platform as it is and asks for changes through the platform's backlog.
+  - from: security-enablement
+    to: checkout
+    mode: facilitating
+    why: Teaches checkout to review agent pull requests by risk, for one quarter.
+  - from: search-ranking
+    to: checkout
+    mode: x-as-a-service
+    why: Checkout calls the ranking API and does not need to understand the models.
