@@ -8,8 +8,15 @@ capabilities:
     layer: context
     owner: platform
     status: offered
-    interfaces: [portal, api]
-    users: [humans]
+    interfaces: [portal, api, mcp]
+    users: [humans, agents]
+  - id: agent-instructions
+    name: AGENTS.md and skills in every golden-path template
+    layer: context
+    owner: platform
+    status: beta
+    interfaces: [git]
+    users: [humans, agents]
   # delivery and verification
   - id: repo-template
     name: New repository from a template
@@ -17,28 +24,28 @@ capabilities:
     owner: platform
     status: offered
     interfaces: [portal, cli, api]
-    users: [humans]
+    users: [humans, agents]
   - id: ci-pipeline
     name: Build, test and scan on every pull request
     layer: delivery
     owner: platform
     status: offered
     interfaces: [git]
-    users: [humans]
+    users: [humans, agents]
   - id: preview-environments
     name: A preview environment per pull request
     layer: delivery
     owner: platform
     status: beta
     interfaces: [git, api]
-    users: [humans]
+    users: [humans, agents]
   - id: deploy
     name: Deploy through Git, with progressive rollout and rollback
     layer: delivery
     owner: platform
     status: offered
-    interfaces: [git, api]
-    users: [humans]
+    interfaces: [git, api, mcp]
+    users: [humans, agents]
   # runtime and data
   - id: team-namespace
     name: A namespace with quota and access per team and environment
@@ -46,7 +53,7 @@ capabilities:
     owner: platform
     status: offered
     interfaces: [git, api]
-    users: [humans]
+    users: [humans, agents]
   - id: postgres
     name: A managed Postgres database
     layer: runtime
@@ -59,7 +66,7 @@ capabilities:
     name: An identity per agent, with scoped tokens and audit
     layer: agent-control
     owner: platform
-    status: planned
+    status: beta
     interfaces: [api]
     users: [humans]
   - id: model-gateway
@@ -68,15 +75,15 @@ capabilities:
     owner: platform
     status: planned
     interfaces: [api]
-    users: [humans]
+    users: [humans, agents]
   # observe, cost and trust
   - id: logs-and-metrics
     name: Logs, metrics and dashboards per service
     layer: observe-cost-trust
     owner: platform
     status: offered
-    interfaces: [portal, api]
-    users: [humans]
+    interfaces: [portal, api, mcp]
+    users: [humans, agents]
   - id: cost-report
     name: Cloud and AI cost per team and per change
     layer: observe-cost-trust

@@ -3,12 +3,13 @@
 id: new-service
 name: A new HTTP service, from repository to production
 owner: platform
-for: [humans]
+for: [humans, agents]
 optional: true
 escapeHatch: >-
   A team that needs something else builds it themselves, writes an ADR, and owns its pipeline and on-call.
   The platform team reviews the ADR and adds the need to the backlog if two teams ask for it.
 support: "#platform-help, answered within one working day"
+agentInstructions: golden-paths/new-service/AGENTS.md
 target: First change in production on the first day
 steps:
   - t: Create the repository from the template
@@ -23,3 +24,4 @@ steps:
     capability: deploy
   - t: See logs and metrics for the new service
     capability: logs-and-metrics
+

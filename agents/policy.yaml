@@ -1,0 +1,46 @@
+# Agents are users of the platform, with their own identity and limits.
+# Owner: the platform team, with the security enabling team. Read by the design check (rules A1 to A7).
+# An agent may do only what is listed here (default: deny).
+default: deny
+
+agents:
+  - id: checkout-coding-agent
+    owner: checkout
+    identity:
+      kind: non-human
+      name: agent:checkout-coding
+    actsFor: The developer in team-checkout who assigned the task
+    budget:
+      monthlyEur: 400
+    audit: true
+    allow:
+      dev:
+        - action: read catalog
+          capability: service-catalog
+        - action: create repository from template
+          capability: repo-template
+        - action: deploy
+          capability: deploy
+        - action: read logs and metrics
+          capability: logs-and-metrics
+      prod:
+        - action: read logs and metrics
+          capability: logs-and-metrics
+        - action: deploy
+          capability: deploy
+          approval: human
+  - id: platform-triage-agent
+    owner: platform
+    identity:
+      kind: non-human
+      name: agent:platform-triage
+    actsFor: The platform team's on-call engineer
+    budget:
+      monthlyEur: 150
+    audit: true
+    allow:
+      prod:
+        - action: read logs and metrics
+          capability: logs-and-metrics
+        - action: read catalog
+          capability: service-catalog
