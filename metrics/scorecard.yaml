@@ -1,0 +1,64 @@
+# How the platform team knows the platform works: outcomes, not output.
+# Owner: the platform team; reported to leadership every month. Read by the design check (rules M1 to M5).
+# baseline: the number today, or "unknown" until it is measured.
+metrics:
+  - id: lead-time
+    name: Change lead time (commit to production), median
+    kind: delivery
+    source: Deploy events joined to commits, from the delivery pipeline
+    owner: platform
+    baseline: 6 days
+    target: 1 day
+  - id: deploy-frequency
+    name: Deployment frequency per service
+    kind: delivery
+    source: Deploy events
+    owner: platform
+    baseline: 2 per month
+    target: daily
+  - id: change-fail-rate
+    name: Change fail rate, AI-assisted changes compared with the rest
+    kind: stability
+    source: Rollbacks and incidents linked to deploys; pull requests labelled ai-assisted
+    owner: platform
+    baseline: unknown
+    target: AI-assisted no higher than the rest
+  - id: recovery-time
+    name: Failed deployment recovery time
+    kind: stability
+    source: Incident timeline
+    owner: platform
+    baseline: 4 hours
+    target: under 1 hour
+  - id: path-adoption
+    name: Share of new services created on the golden path
+    kind: adoption
+    source: Service catalog, template field
+    owner: platform
+    baseline: 0%
+    target: 80% of new services within two quarters
+  - id: time-to-first-review
+    name: Time to first review of a pull request
+    kind: experience
+    source: Code host pull request events
+    owner: platform
+    baseline: unknown
+    target: under 4 working hours
+  - id: developer-friction
+    name: Developer-reported friction (quarterly survey, 1 to 5)
+    kind: experience
+    source: Quarterly developer survey, three questions
+    owner: platform
+    baseline: unknown
+    target: 4 or better
+  - id: cost-per-change
+    name: Cloud and AI cost per merged change
+    kind: cost
+    source: Cost report per team divided by merged pull requests
+    owner: platform
+    baseline: unknown
+    target: falls quarter on quarter
+
+avoid:
+  - metric: Number of pull requests merged
+    why: Splitting work into more pull requests raises it; so does churn.
