@@ -1,0 +1,25 @@
+# The golden path for a new service: the supported, opinionated way, for people and agents.
+# Owner: the platform team. Read by the design check (rules G1 to G5).
+id: new-service
+name: A new HTTP service, from repository to production
+owner: platform
+for: [humans]
+optional: true
+escapeHatch: >-
+  A team that needs something else builds it themselves, writes an ADR, and owns its pipeline and on-call.
+  The platform team reviews the ADR and adds the need to the backlog if two teams ask for it.
+support: "#platform-help, answered within one working day"
+target: First change in production on the first day
+steps:
+  - t: Create the repository from the template
+    capability: repo-template
+  - t: Register the service and its owning team in the catalog
+    capability: service-catalog
+  - t: Get a namespace in dev and prod
+    capability: team-namespace
+  - t: Build, test and scan every pull request
+    capability: ci-pipeline
+  - t: Deploy to dev on merge, to prod with a progressive rollout
+    capability: deploy
+  - t: See logs and metrics for the new service
+    capability: logs-and-metrics
