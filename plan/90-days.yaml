@@ -1,0 +1,40 @@
+# The first 90 days: see it, pave it, prove it. Each phase ends on a measured result.
+# Owner: the platform team; agreed with leadership. Read by the design check (rules N1 to N4).
+decisions:
+  - docs/adr/0001-first-golden-path.md
+
+phases:
+  - name: See it
+    days: 0-30
+    items:
+      - t: List the AI tools, agents and MCP servers in use, and who owns each
+      - t: Measure lead time, recovery time and time to first review for every team
+      - t: Label AI-assisted pull requests, so their change fail rate can be compared
+      - t: Publish the agent policy, with default deny
+        builds: [agent-identity]
+    exit:
+      metric: lead-time
+      when: The baseline is measured for every team and published
+  - name: Pave it
+    days: 31-60
+    items:
+      - t: Build the new-service path with team-checkout
+        builds: [new-service, repo-template]
+      - t: Put AGENTS.md and skills into the template
+        builds: [agent-instructions]
+      - t: Give the checkout coding agent its own identity and scoped access
+        builds: [agent-identity]
+    exit:
+      metric: path-adoption
+      when: Team-checkout ships its first new service on the path without help
+  - name: Prove it
+    days: 61-90
+    items:
+      - t: Report outcomes and cost per change to leadership
+        builds: [cost-report]
+      - t: Fix the flakiest tests first, because they block people and agents alike
+        builds: [ci-pipeline]
+      - t: Compare the change fail rate of AI-assisted changes with the rest
+    exit:
+      metric: change-fail-rate
+      when: Reported for one full month, with a decision on wider agent access
