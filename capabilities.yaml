@@ -1,0 +1,86 @@
+# What the platform offers, by layer, who owns it, and how people and agents reach it.
+# Owner: the platform team. Read by the design check (rules C1 to C3).
+# status: offered (supported today), beta (usable, may change), planned (not yet: nothing may depend on it).
+capabilities:
+  # interfaces: how users reach the platform
+  - id: service-catalog
+    name: Service catalog and ownership
+    layer: context
+    owner: platform
+    status: offered
+    interfaces: [portal, api]
+    users: [humans]
+  # delivery and verification
+  - id: repo-template
+    name: New repository from a template
+    layer: delivery
+    owner: platform
+    status: offered
+    interfaces: [portal, cli, api]
+    users: [humans]
+  - id: ci-pipeline
+    name: Build, test and scan on every pull request
+    layer: delivery
+    owner: platform
+    status: offered
+    interfaces: [git]
+    users: [humans]
+  - id: preview-environments
+    name: A preview environment per pull request
+    layer: delivery
+    owner: platform
+    status: beta
+    interfaces: [git, api]
+    users: [humans]
+  - id: deploy
+    name: Deploy through Git, with progressive rollout and rollback
+    layer: delivery
+    owner: platform
+    status: offered
+    interfaces: [git, api]
+    users: [humans]
+  # runtime and data
+  - id: team-namespace
+    name: A namespace with quota and access per team and environment
+    layer: runtime
+    owner: platform
+    status: offered
+    interfaces: [git, api]
+    users: [humans]
+  - id: postgres
+    name: A managed Postgres database
+    layer: runtime
+    owner: platform
+    status: planned
+    interfaces: [ticket]
+    users: [humans]
+  # agent control plane and model gateway
+  - id: agent-identity
+    name: An identity per agent, with scoped tokens and audit
+    layer: agent-control
+    owner: platform
+    status: planned
+    interfaces: [api]
+    users: [humans]
+  - id: model-gateway
+    name: One gateway for model calls, with budgets per team
+    layer: model-gateway
+    owner: platform
+    status: planned
+    interfaces: [api]
+    users: [humans]
+  # observe, cost and trust
+  - id: logs-and-metrics
+    name: Logs, metrics and dashboards per service
+    layer: observe-cost-trust
+    owner: platform
+    status: offered
+    interfaces: [portal, api]
+    users: [humans]
+  - id: cost-report
+    name: Cloud and AI cost per team and per change
+    layer: observe-cost-trust
+    owner: platform
+    status: beta
+    interfaces: [portal, api]
+    users: [humans]
